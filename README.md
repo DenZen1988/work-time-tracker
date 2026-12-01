@@ -51,7 +51,7 @@ A lightweight, self-hosted work hours, overtime, and absence tracker built with 
     ```yaml
     services:
       work-hours:
-        image: ghcr.io/<your-username>/<repo-name>:latest
+        image: ghcr.io/denzen1988/work-time-tracker:latest
         container_name: work-hours-tracker
         restart: unless-stopped
         ports:
