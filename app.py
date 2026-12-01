@@ -967,7 +967,8 @@ def api_restore_snapshot():
     retention = int(settings["snapshot_retention_count"]) if settings else 7
     create_snapshot_file("pre_restore", retention)
 
-    tmp_fd, tmp_path = tempfile.mkstemp(suffix=".db")
+    os.makedirs(DATA_DIR, exist_ok=True)
+    tmp_fd, tmp_path = tempfile.mkstemp(dir=DATA_DIR, suffix=".db")
     os.close(tmp_fd)
     try:
         with sqlite3.connect(snap_path) as src, sqlite3.connect(tmp_path) as dst:
@@ -1022,7 +1023,8 @@ def restore_backup():
 
     create_snapshot_file("pre_restore", 7)
 
-    tmp_fd, tmp_path = tempfile.mkstemp(suffix=".db")
+    os.makedirs(DATA_DIR, exist_ok=True)
+    tmp_fd, tmp_path = tempfile.mkstemp(dir=DATA_DIR, suffix=".db")
     os.close(tmp_fd)
 
     try:
