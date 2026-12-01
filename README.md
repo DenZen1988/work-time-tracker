@@ -5,7 +5,9 @@
 * [Features](#features)
 * [Quick Start](#quick-start)
   * [Building the image locally](#building-the-image-locally)
-  * []()
+  * [Pre-built image (recommended)](#pre-built-image-recommended)
+* [Environment Variables](#environment-variables)
+* [License](#license)
 
 A lightweight, self-hosted work hours, overtime, and absence tracker built with Flask, SQLite, Tailwind CSS, and Chart.js.
 
@@ -44,17 +46,34 @@ A lightweight, self-hosted work hours, overtime, and absence tracker built with 
 
 ### Pre-built image (recommended)
 
-1. Clone the repository:
+1. Create `docker-compose.yml`:
 
-    ```bash
-    git clone https://github.com/DenZen1988/work-time-tracker
-    cd cd work-time-tracker
+    ```yaml
+    services:
+      work-hours:
+        image: ghcr.io/<your-username>/<repo-name>:latest
+        container_name: work-hours-tracker
+        restart: unless-stopped
+        ports:
+          - "5000:5000"
+        volumes:
+          - ./data:/app/data
+        environment:
+          - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-change-me-to-a-random-secret}
+          - DEFAULT_USERNAME=${DEFAULT_USERNAME:-admin}
+          - DEFAULT_PASSWORD=${DEFAULT_PASSWORD:-admin}
+          - DAILY_TARGET_HOURS=${DAILY_TARGET_HOURS:-8.0}
+          - TZ=${TZ:-Europe/Berlin}
     ```
 
-2. Copy `.env.example` to `.env` and set your secret key and timezone:
+2. Create `.env`:
 
-    ```bash
-    cp .env.example .env
+    ```text
+    FLASK_SECRET_KEY=replace-with-a-long-random-string
+    DEFAULT_USERNAME=admin
+    DEFAULT_PASSWORD=admin
+    DAILY_TARGET_HOURS=8.0
+    TZ=Europe/Berlin
     ```
 
 3. Start the Container:
@@ -74,3 +93,7 @@ A lightweight, self-hosted work hours, overtime, and absence tracker built with 
 | DEFAULT_PASSWORD | admin | Initial admin password (forced change on first login) |
 | DAILY_TARGET_HOURS | 8.0 | Initial daily target hours before customized in UI |
 | TZ | Europe/Berlin | Container timezone for live timer and auto-logging |
+
+## License
+
+MIT
