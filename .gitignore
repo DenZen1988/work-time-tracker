@@ -1,0 +1,16 @@
+# Local database & rolling snapshots
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & configuration
+*.env
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

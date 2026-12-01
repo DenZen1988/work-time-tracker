@@ -1,0 +1,67 @@
+<section class="bg-card border border-edge rounded-xl p-6 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 id="chartTitle" class="text-sm uppercase tracking-wider text-muted font-semibold">
+        Daily Overtime Trend
+      </h2>
+      <p id="chartSubtitle" class="text-xs text-muted">
+        Click any bar to filter the table below
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <!-- Legend -->
+      <div class="hidden md:flex items-center gap-3 text-xs text-muted mr-1">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Overtime
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Deficit
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>Vacation
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>Holiday
+        </span>
+      </div>
+
+      <!-- Window Step Controls (Daily / Weekly / Monthly) -->
+      <div id="chartRangeControls" class="inline-flex items-center gap-1 bg-elevated border border-edge rounded-lg px-1.5 py-1 text-xs">
+        <button id="btnChartPrev" type="button" title="Previous period" aria-label="Previous period"
+                class="px-1.5 py-0.5 rounded hover:bg-hover text-ink font-bold transition">
+          ‹
+        </button>
+        <span id="chartRangeLabel" class="px-1.5 text-muted font-medium whitespace-nowrap"></span>
+        <button id="btnChartNext" type="button" title="Next period" aria-label="Next period"
+                class="px-1.5 py-0.5 rounded hover:bg-hover text-ink font-bold disabled:opacity-35 disabled:pointer-events-none transition">
+          ›
+        </button>
+      </div>
+
+      <!-- Granularity Switcher -->
+      <div class="inline-flex rounded-lg bg-elevated p-1 border border-edge">
+        <button id="btnViewDaily" type="button"
+                class="px-3 py-1 text-xs font-semibold rounded-md bg-accent text-accent-ink transition">
+          Daily
+        </button>
+        <button id="btnViewWeekly" type="button"
+                class="px-3 py-1 text-xs font-semibold rounded-md text-muted hover:text-ink transition">
+          Weekly
+        </button>
+        <button id="btnViewMonthly" type="button"
+                class="px-3 py-1 text-xs font-semibold rounded-md text-muted hover:text-ink transition">
+          Monthly
+        </button>
+        <button id="btnViewYearly" type="button"
+                class="px-3 py-1 text-xs font-semibold rounded-md text-muted hover:text-ink transition">
+          Yearly
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative h-64 w-full">
+    <canvas id="overtimeChart"></canvas>
+  </div>
+</section>

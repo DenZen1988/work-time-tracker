@@ -1,0 +1,75 @@
+<section class="bg-card border border-edge rounded-xl p-6 flex flex-col justify-between h-full gap-4">
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="text-sm uppercase tracking-wider text-muted font-semibold">Manual Entry</h2>
+    <span id="manualEntryHint" class="hidden text-xs text-accent-text font-medium"></span>
+  </div>
+
+  <form id="manualEntryForm" class="grid grid-cols-1 sm:grid-cols-6 gap-3 items-end">
+    <div id="manualStartDateWrapper" class="sm:col-span-3">
+      <label id="manualDateLabel" for="manualDate" class="block text-xs text-muted mb-1">Date</label>
+      <input id="manualDate" type="date" required
+             class="w-full bg-elevated border border-edge rounded-lg px-2.5 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+    </div>
+
+    <div id="manualEndDateWrapper" class="hidden sm:col-span-2">
+      <label for="manualEndDate" class="block text-xs text-muted mb-1">End Date</label>
+      <input id="manualEndDate" type="date"
+             class="w-full bg-elevated border border-edge rounded-lg px-2.5 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+    </div>
+
+    <div id="manualEntryTypeWrapper" class="sm:col-span-3">
+      <label for="manualEntryType" class="block text-xs text-muted mb-1">Entry Type</label>
+      <select id="manualEntryType"
+              class="w-full bg-elevated border border-edge rounded-lg px-2.5 py-2 text-sm text-ink focus:outline-none focus:border-accent">
+        <option value="work" selected>Work</option>
+        <option value="comp_time">Comp Time (-Target)</option>
+        <option value="vacation">Vacation</option>
+        <option value="sick">Sick Day</option>
+        <option value="holiday">Public Holiday</option>
+      </select>
+    </div>
+
+    <div id="manualDayFractionWrapper" class="hidden sm:col-span-2">
+      <label for="manualDayFraction" class="block text-xs text-muted mb-1">Duration</label>
+      <select id="manualDayFraction"
+              class="w-full bg-elevated border border-edge rounded-lg px-2.5 py-2 text-sm text-ink focus:outline-none focus:border-accent">
+        <option value="1" selected>Full Day (1d)</option>
+        <option value="0.5">Half Day (0.5d)</option>
+      </select>
+    </div>
+
+    <div id="manualWorkFields" class="sm:col-span-6 grid grid-cols-2 sm:grid-cols-12 gap-3 items-end transition-opacity">
+      <div class="col-span-1 sm:col-span-3">
+        <label for="manualStart" class="block text-xs text-muted mb-1">Start Time</label>
+        <input id="manualStart" type="time" value="09:00" required
+               class="w-full bg-elevated border border-edge rounded-lg px-2.5 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+      </div>
+      <div class="col-span-1 sm:col-span-3">
+        <label for="manualEnd" class="block text-xs text-muted mb-1">End Time</label>
+        <input id="manualEnd" type="time" value="17:30" required
+               class="w-full bg-elevated border border-edge rounded-lg px-2.5 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+      </div>
+      <div class="col-span-1 sm:col-span-4">
+        <label for="manualBreakType" class="block text-xs text-muted mb-1">Break</label>
+        <select id="manualBreakType"
+                class="w-full bg-elevated border border-edge rounded-lg px-2.5 py-2 text-sm text-ink focus:outline-none focus:border-accent">
+          <option value="lunch" selected>Lunch</option>
+          <option value="other">Other</option>
+          <option value="none">None</option>
+        </select>
+      </div>
+      <div class="col-span-1 sm:col-span-2">
+        <label for="manualBreakMinutes" class="block text-xs text-muted mb-1">Min</label>
+        <input id="manualBreakMinutes" type="number" min="0" value="30" required
+               class="w-full bg-elevated border border-edge rounded-lg px-2.5 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+      </div>
+    </div>
+
+    <div class="sm:col-span-6 pt-1">
+      <button type="submit"
+              class="w-full px-3 py-2 rounded-lg bg-accent hover:bg-accent-hover font-semibold text-sm text-accent-ink whitespace-nowrap transition">
+        + Add Entry
+      </button>
+    </div>
+  </form>
+</section>

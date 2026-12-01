@@ -1,0 +1,15 @@
+services:
+  work-tracker:
+    build: .
+    container_name: work-tracker
+    restart: unless-stopped
+    ports:
+      - "5050:5000"
+    environment:
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-change-me-to-a-random-secret}
+      - DEFAULT_USERNAME=${DEFAULT_USERNAME:-admin}
+      - DEFAULT_PASSWORD=${DEFAULT_PASSWORD:-admin}
+      - DAILY_TARGET_HOURS=${DAILY_TARGET_HOURS:-8.0}
+      - TZ=${TZ:-Europe/Berlin}
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,102 @@
+<section class="bg-card border border-edge rounded-xl overflow-hidden">
+  <div class="px-6 py-4 border-b border-edge flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <h2 class="text-sm uppercase tracking-wider text-muted font-semibold">Logged Hours</h2>
+
+      <div id="tableFilterBar" class="hidden inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-accent-soft border border-accent-border text-xs">
+        <span class="text-muted">Period:</span>
+        <span id="tableFilterLabel" class="font-semibold text-accent-text"></span>
+        <button id="btnClearFilter" type="button" title="Clear period filter"
+                class="text-muted hover:text-ink font-bold ml-1">✕</button>
+      </div>
+
+      <!-- Bulk Action Bar (visible when 1+ entries are checked) -->
+      <div id="bulkActionBar" class="hidden inline-flex items-center gap-2.5 px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs">
+        <span id="bulkSelectedCount" class="font-semibold text-rose-400">0 selected</span>
+        <button id="btnBulkDelete" type="button"
+                class="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold transition">
+          Delete Selected
+        </button>
+        <button id="btnClearSelection" type="button" title="Clear selection"
+                class="text-muted hover:text-ink font-bold">✕</button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <select id="filterEntryType" aria-label="Filter by entry type"
+              class="bg-elevated border border-edge rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink focus:outline-none focus:border-accent">
+        <option value="all" selected>All Types</option>
+        <option value="work">Work</option>
+        <option value="comp_time">Comp Time</option>
+        <option value="vacation">Vacation</option>
+        <option value="sick">Sick Day</option>
+        <option value="holiday">Public Holiday</option>
+      </select>
+
+      <div id="defaultVisibilityToggles" class="flex flex-wrap items-center gap-2">
+        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-elevated border border-edge hover:bg-hover text-xs font-medium text-ink cursor-pointer select-none transition">
+          <input id="toggleShowVacations" type="checkbox"
+                 class="w-3.5 h-3.5 accent-yellow-400 rounded cursor-pointer" />
+          <span>Show Vacations</span>
+        </label>
+
+        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-elevated border border-edge hover:bg-hover text-xs font-medium text-ink cursor-pointer select-none transition">
+          <input id="toggleShowHolidays" type="checkbox"
+                 class="w-3.5 h-3.5 accent-yellow-400 rounded cursor-pointer" />
+          <span>Show Holidays</span>
+        </label>
+      </div>
+
+      <button id="btnOpenSummary" type="button"
+              class="px-3 py-1.5 rounded-lg bg-elevated hover:bg-hover border border-edge text-xs font-semibold text-ink transition">
+        Monthly Summary
+      </button>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-elevated/60 text-muted text-xs uppercase border-b border-edge">
+        <tr>
+          <th class="pl-6 pr-2 py-3 w-10">
+            <input id="selectAllLogs" type="checkbox" title="Select all on page" aria-label="Select all entries on page"
+                   class="w-4 h-4 accent-yellow-400 rounded cursor-pointer align-middle" />
+          </th>
+          <th class="px-4 py-3">Date</th>
+          <th class="px-4 py-3">Start Time</th>
+          <th class="px-4 py-3">End Time</th>
+          <th class="px-4 py-3">Breaks</th>
+          <th class="px-4 py-3 text-right">Overtime / Deficit</th>
+          <th class="px-6 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="logsBody" class="divide-y divide-edge"></tbody>
+    </table>
+  </div>
+
+  <div id="paginationBar" class="hidden px-6 py-3 border-t border-edge flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+    <div class="flex items-center gap-2">
+      <label for="pageSizeSelect">Rows:</label>
+      <select id="pageSizeSelect"
+              class="bg-elevated border border-edge rounded-md px-2 py-1 text-ink focus:outline-none">
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+        <option value="25">25</option>
+        <option value="50">50</option>
+      </select>
+      <span id="paginationSummary" class="ml-2"></span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="btnPrevPage" type="button"
+              class="px-2.5 py-1 rounded-md bg-elevated hover:bg-hover border border-edge text-ink disabled:opacity-40 disabled:pointer-events-none transition">
+        Prev
+      </button>
+      <span id="pageIndicator" class="font-medium text-ink px-1"></span>
+      <button id="btnNextPage" type="button"
+              class="px-2.5 py-1 rounded-md bg-elevated hover:bg-hover border border-edge text-ink disabled:opacity-40 disabled:pointer-events-none transition">
+        Next
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+<section class="bg-card border border-edge rounded-xl p-6 flex flex-col justify-between h-full gap-4">
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="text-sm uppercase tracking-wider text-muted font-semibold">Live Tracker</h2>
+    <span id="statusBadge"
+          class="hidden px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+      Working
+    </span>
+  </div>
+
+  <!-- Inset Clock & Progress Panel -->
+  <div class="bg-elevated/70 border border-edge rounded-xl p-4 space-y-3 my-auto">
+    <div class="flex items-baseline justify-between gap-4">
+      <div>
+        <span class="block text-[11px] uppercase tracking-wider text-muted mb-0.5">Net Work Time</span>
+        <div id="liveClock" class="text-4xl font-mono font-bold text-ink">00:00:00</div>
+      </div>
+
+      <div id="breakClockWrapper" class="hidden text-right">
+        <span class="block text-[11px] uppercase tracking-wider text-muted mb-0.5">Break Time</span>
+        <div id="liveBreakClock" class="text-xl font-mono font-semibold text-accent-text">00:00:00</div>
+      </div>
+    </div>
+
+    <!-- Daily Target Progress Bar -->
+    <div class="space-y-1">
+      <div class="w-full h-1.5 bg-canvas rounded-full overflow-hidden">
+        <div id="liveTargetBar" class="h-full bg-accent rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+      <div class="flex items-center justify-between text-xs text-muted">
+        <p id="liveMeta" class="truncate">Not currently tracking</p>
+        <span id="liveTargetPct" class="font-mono shrink-0 ml-2">0%</span>
+      </div>
+    </div>
+
+    <!-- Break & Daily Limit Nudge Banner -->
+    <div id="liveNudgeBanner"
+         class="hidden px-3 py-2 rounded-lg text-xs font-medium border flex items-center gap-2">
+    </div>
+  </div>
+
+  <!-- Full-Width Action Buttons -->
+  <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
+    <button id="btnStart" type="button"
+            class="flex-1 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover font-semibold text-sm text-accent-ink transition">
+      ▶ Start
+    </button>
+    <button id="btnPauseLunch" type="button"
+            class="hidden flex-1 px-3 py-2 rounded-lg bg-elevated hover:bg-hover border border-edge font-semibold text-sm text-accent-text whitespace-nowrap transition">
+      ⏸ Lunch
+    </button>
+    <button id="btnPauseOther" type="button"
+            class="hidden flex-1 px-3 py-2 rounded-lg bg-elevated hover:bg-hover border border-edge font-semibold text-sm text-ink whitespace-nowrap transition">
+      ⏸ Break
+    </button>
+    <button id="btnResume" type="button"
+            class="hidden flex-1 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-semibold text-sm text-white transition">
+      ▶ Resume
+    </button>
+    <button id="btnStop" type="button" disabled
+            class="flex-1 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none font-semibold text-sm text-white whitespace-nowrap transition">
+      ⏹ Stop &amp; Save
+    </button>
+  </div>
+</section>

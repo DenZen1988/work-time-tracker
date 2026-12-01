@@ -1,0 +1,381 @@
+<!-- Monthly Summary Modal -->
+<div id="monthlySummaryModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <div class="bg-card border border-edge rounded-xl max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-edge pb-3">
+      <div class="flex items-center gap-3">
+        <h3 class="text-lg font-semibold text-ink">Monthly Summary</h3>
+        <select id="summaryMonthSelect"
+                class="bg-elevated border border-edge rounded-lg px-3 py-1.5 text-sm text-ink focus:outline-none">
+        </select>
+      </div>
+      <button type="button" data-close-summary class="text-muted hover:text-ink text-sm px-2 py-1">✕</button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-elevated border border-edge rounded-lg px-3 py-2">
+        <span class="block text-xs text-muted">Work Shifts</span>
+        <span id="summaryShiftCount" class="text-base font-bold text-ink">0</span>
+      </div>
+      <div class="bg-elevated border border-edge rounded-lg px-3 py-2">
+        <span class="block text-xs text-muted">Days Off</span>
+        <span id="summaryDaysOffCount" class="text-base font-bold text-ink">0d</span>
+      </div>
+      <div class="bg-elevated border border-edge rounded-lg px-3 py-2">
+        <span class="block text-xs text-muted">Total Breaks</span>
+        <span id="summaryBreakTotal" class="text-base font-bold text-ink">0m</span>
+      </div>
+      <div class="bg-elevated border border-edge rounded-lg px-3 py-2 text-right">
+        <span class="block text-xs text-muted">Overtime / Deficit</span>
+        <span id="summaryNetOvertime" class="text-base font-bold text-emerald-500">0.00 h</span>
+      </div>
+    </div>
+
+    <!-- Annual Vacation + Carryover Bar -->
+    <div class="bg-elevated border border-edge rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2 py-0.5 rounded border bg-sky-500/15 text-sky-400 border-sky-500/30 font-semibold">
+          Vacation (<span id="summaryVacationYear">2026</span>)
+        </span>
+        <span class="text-muted">
+          Used: <strong id="summaryVacationUsed" class="text-ink font-semibold">0d</strong>
+          <span class="mx-1">/</span>
+          <span id="summaryVacationAllowance">30d</span>
+        </span>
+        <span id="summaryCarryoverNote" class="hidden text-muted"></span>
+      </div>
+      <div class="font-semibold">
+        Remaining: <span id="summaryVacationRemaining" class="font-mono text-sky-400">30d</span>
+      </div>
+    </div>
+
+    <div id="summaryAbsenceBreakdown" class="hidden flex flex-wrap items-center gap-2 text-xs text-muted px-1"></div>
+
+    <div class="overflow-y-auto border border-edge rounded-lg flex-1">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-elevated text-muted text-xs uppercase sticky top-0">
+          <tr>
+            <th class="px-4 py-2.5">Date</th>
+            <th class="px-4 py-2.5">Type</th>
+            <th class="px-4 py-2.5">Start</th>
+            <th class="px-4 py-2.5">End</th>
+            <th class="px-4 py-2.5">Breaks</th>
+            <th class="px-4 py-2.5 text-right">Overtime / Deficit</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTableBody" class="divide-y divide-edge"></tbody>
+      </table>
+    </div>
+
+    <div class="flex justify-end pt-1">
+      <button type="button" data-close-summary
+              class="px-4 py-2 rounded-lg bg-elevated hover:bg-hover border border-edge text-sm font-medium text-ink transition">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Entry Modal -->
+<div id="editModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <div class="bg-card border border-edge rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-edge pb-3">
+      <h3 class="text-lg font-semibold text-ink">Edit Entry</h3>
+      <button type="button" data-close-edit class="text-muted hover:text-ink text-sm">✕</button>
+    </div>
+    <form id="editEntryForm" class="space-y-4">
+      <input id="editId" type="hidden" />
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="editDate" class="block text-xs text-muted mb-1">Date</label>
+          <input id="editDate" type="date" required
+                 class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="editEntryType" class="block text-xs text-muted mb-1">Entry Type</label>
+          <select id="editEntryType"
+                  class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent">
+            <option value="work">Work</option>
+            <option value="comp_time">Comp Time (-Target)</option>
+            <option value="vacation">Vacation</option>
+            <option value="sick">Sick Day</option>
+            <option value="holiday">Public Holiday</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="editDayFractionWrapper" class="hidden">
+        <label for="editDayFraction" class="block text-xs text-muted mb-1">Duration</label>
+        <select id="editDayFraction"
+                class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent">
+          <option value="1">Full Day (1d)</option>
+          <option value="0.5">Half Day (0.5d)</option>
+        </select>
+      </div>
+
+      <div id="editWorkFields" class="space-y-4 transition-opacity">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editStart" class="block text-xs text-muted mb-1">Start Time</label>
+            <input id="editStart" type="time" step="1" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label for="editEnd" class="block text-xs text-muted mb-1">End Time</label>
+            <input id="editEnd" type="time" step="1" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editBreaks" class="block text-xs text-muted mb-1">Break Type</label>
+            <input id="editBreaks" type="text" list="breakSuggestions" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+            <datalist id="breakSuggestions">
+              <option value="lunch"></option>
+              <option value="(auto-logged) lunch"></option>
+              <option value="other"></option>
+              <option value="lunch, other"></option>
+              <option value="none"></option>
+            </datalist>
+          </div>
+          <div>
+            <label for="editBreakMinutes" class="block text-xs text-muted mb-1">Break (min)</label>
+            <input id="editBreakMinutes" type="number" min="0" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-edge">
+        <button type="button" data-close-edit
+                class="px-4 py-2 rounded-lg bg-elevated hover:bg-hover border border-edge text-sm text-ink transition">
+          Cancel
+        </button>
+        <button type="submit"
+                class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover font-semibold text-sm text-accent-ink transition">
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <div class="bg-card border border-edge rounded-xl max-w-2xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] flex flex-col">
+    <div class="flex items-center justify-between border-b border-edge pb-3">
+      <div>
+        <h3 class="text-lg font-semibold text-ink">Tracker Settings</h3>
+        <p class="text-xs text-muted">Saved permanently in SQLite</p>
+      </div>
+      <button type="button" data-close-settings class="text-muted hover:text-ink text-sm px-2 py-1">✕</button>
+    </div>
+
+    <form id="settingsForm" class="space-y-5 overflow-y-auto pr-1 flex-1">
+      <!-- Core Hours & Breaks -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="settingTargetHours" class="block text-xs text-muted mb-1">Daily Target (hrs)</label>
+          <input id="settingTargetHours" type="number" step="0.25" min="0" required
+                 class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="settingLunchMinutes" class="block text-xs text-muted mb-1">Default Lunch Break (min)</label>
+          <input id="settingLunchMinutes" type="number" min="0" required
+                 class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="settingOtherMinutes" class="block text-xs text-muted mb-1">Default Other Break (min)</label>
+          <input id="settingOtherMinutes" type="number" min="0" required
+                 class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+        </div>
+      </div>
+
+      <!-- Vacation Allowance & Carryover -->
+      <div class="pt-4 border-t border-edge space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs uppercase tracking-wider text-muted font-semibold">Vacation &amp; Carryover</span>
+          <button id="btnCalcCarryover" type="button"
+                  class="text-xs font-semibold text-accent-text hover:underline">
+            Calculate from Last Year
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="settingVacationDays" class="block text-xs text-muted mb-1">Annual Allowance (days)</label>
+            <input id="settingVacationDays" type="number" step="0.5" min="0" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label for="settingCarryoverDays" class="block text-xs text-muted mb-1">Carryover (days)</label>
+            <input id="settingCarryoverDays" type="number" step="0.5" min="0" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label for="settingCarryoverExpiry" class="block text-xs text-muted mb-1">Carryover Expiry (MM-DD)</label>
+            <input id="settingCarryoverExpiry" type="text" placeholder="03-31" maxlength="5"
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Automatic Public Holiday Sync -->
+      <div class="pt-4 border-t border-edge space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs uppercase tracking-wider text-muted font-semibold">Public Holiday Sync</span>
+          <button id="btnSyncHolidaysNow" type="button"
+                  class="text-xs font-semibold text-accent-text hover:underline">
+            Sync Holidays Now
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="settingHolidayCountry" class="block text-xs text-muted mb-1">Country</label>
+            <select id="settingHolidayCountry"
+                    class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent">
+              <option value="">Disabled (Manual)</option>
+              <option value="DE">Germany (DE)</option>
+              <option value="US">United States (US)</option>
+            </select>
+          </div>
+          <div>
+            <label for="settingHolidayRegion" class="block text-xs text-muted mb-1">State / Bundesland</label>
+            <select id="settingHolidayRegion"
+                    class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent">
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Limits & Break Nudges -->
+      <div class="pt-4 border-t border-edge space-y-3">
+        <span class="block text-xs uppercase tracking-wider text-muted font-semibold">Daily Limits &amp; Nudges</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+          <div>
+            <label for="settingMaxDailyHours" class="block text-xs text-muted mb-1">Max Daily Hours</label>
+            <input id="settingMaxDailyHours" type="number" step="0.5" min="1" max="24" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <label class="sm:col-span-2 flex items-center justify-between gap-3 cursor-pointer sm:pt-4">
+            <div>
+              <span class="block text-sm font-medium text-ink">Break Reminders</span>
+              <span class="block text-xs text-muted">Nudge at 6h (&lt;30m break) and 9h (&lt;45m break)</span>
+            </div>
+            <input id="settingBreakNudges" type="checkbox"
+                   class="w-4 h-4 accent-yellow-400 rounded cursor-pointer shrink-0" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Auto-Logging -->
+      <div class="pt-4 border-t border-edge space-y-3">
+        <span class="block text-xs uppercase tracking-wider text-muted font-semibold">Auto-Logging</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+          <label class="sm:col-span-2 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <span class="block text-sm font-medium text-ink">Auto-Log Weekdays</span>
+              <span class="block text-xs text-muted">
+                Logs target + lunch with <code class="text-accent-text">(auto-logged)</code> on unlogged weekdays
+              </span>
+            </div>
+            <input id="settingAutoLogEnabled" type="checkbox"
+                   class="w-4 h-4 accent-yellow-400 rounded cursor-pointer shrink-0" />
+          </label>
+          <div>
+            <label for="settingAutoLogStart" class="block text-xs text-muted mb-1">Auto-Log Start Time</label>
+            <input id="settingAutoLogStart" type="time" value="09:00" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Rolling Snapshots -->
+      <div class="pt-4 border-t border-edge space-y-3">
+        <span class="block text-xs uppercase tracking-wider text-muted font-semibold">Rolling Snapshots</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+          <label class="sm:col-span-2 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <span class="block text-sm font-medium text-ink">Automatic Daily Backups</span>
+              <span class="block text-xs text-muted">
+                Saves a daily SQLite snapshot in <code class="text-accent-text">/app/data/backups</code>
+              </span>
+            </div>
+            <input id="settingSnapshotsEnabled" type="checkbox"
+                   class="w-4 h-4 accent-yellow-400 rounded cursor-pointer shrink-0" />
+          </label>
+          <div>
+            <label for="settingSnapshotRetention" class="block text-xs text-muted mb-1">Snapshots to Retain</label>
+            <input id="settingSnapshotRetention" type="number" min="1" max="60" required
+                   class="w-full bg-elevated border border-edge rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-edge">
+        <button type="button" data-close-settings
+                class="px-4 py-2 rounded-lg bg-elevated hover:bg-hover border border-edge text-sm text-ink transition">
+          Cancel
+        </button>
+        <button type="submit"
+                class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover font-semibold text-sm text-accent-ink transition">
+          Save Settings
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Restore Database & Rolling Snapshots Modal -->
+<div id="restoreModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+  <div class="bg-card border border-edge rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[88vh] flex flex-col">
+    <div class="flex items-center justify-between border-b border-edge pb-3">
+      <div>
+        <h3 class="text-lg font-semibold text-ink">Restore &amp; Snapshots</h3>
+        <p class="text-xs text-muted">Restore from rolling local backups or upload a .db file</p>
+      </div>
+      <button type="button" data-close-restore class="text-muted hover:text-ink text-sm">✕</button>
+    </div>
+
+    <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-400">
+      Restoring replaces current logs and settings (a safety snapshot is saved automatically first).
+    </div>
+
+    <!-- Rolling Snapshots Section -->
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-xs uppercase tracking-wider text-muted font-semibold">Rolling Local Snapshots</span>
+        <button id="btnCreateSnapshotNow" type="button"
+                class="text-xs font-semibold text-accent-text hover:underline">
+          + Save Snapshot Now
+        </button>
+      </div>
+      <div id="snapshotsList"
+           class="max-h-40 overflow-y-auto border border-edge rounded-lg divide-y divide-edge bg-elevated/50 text-xs">
+        <div class="px-3 py-4 text-center text-muted">Loading snapshots...</div>
+      </div>
+    </div>
+
+    <form id="restoreForm" class="space-y-4 pt-2 border-t border-edge">
+      <div>
+        <label for="restoreFileInput" class="block text-xs text-muted mb-1.5">Or Upload Backup File (.db)</label>
+        <input id="restoreFileInput" type="file" name="file" accept=".db,.sqlite,.sqlite3" required
+               class="w-full text-sm text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-elevated file:text-ink hover:file:bg-hover bg-elevated border border-edge rounded-lg p-1.5 focus:outline-none focus:border-accent" />
+      </div>
+
+      <p id="restoreError" class="hidden text-xs text-rose-500"></p>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-edge">
+        <button type="button" data-close-restore
+                class="px-4 py-2 rounded-lg bg-elevated hover:bg-hover border border-edge text-sm text-ink transition">
+          Close
+        </button>
+        <button id="btnSubmitRestore" type="submit"
+                class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover font-semibold text-sm text-accent-ink transition">
+          Upload &amp; Restore
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
